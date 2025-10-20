@@ -1,0 +1,150 @@
+config_templates:
+  banner_template: 'banner motd ^
+
+    ======================================
+
+    UNAUTHORIZED ACCESS IS PROHIBITED
+
+    ======================================
+
+    ^
+
+    '
+  logging_template: 'logging buffered 64000
+
+    logging console warnings
+
+    logging monitor warnings
+
+    logging facility local7
+
+    logging 192.168.1.200
+
+    '
+  ntp_template: 'ntp server 192.168.1.200
+
+    ntp server 8.8.8.8
+
+    clock timezone UTC 0
+
+    '
+  snmp_template: 'snmp-server community public RO
+
+    snmp-server location {{ location }}
+
+    snmp-server contact admin@company.com
+
+    '
+devices:
+- device_type: cisco_ios
+  enable_password: enable123
+  groups:
+  - routers
+  - core
+  hostname: 192.168.1.1
+  location: Datacenter-A
+  name: Antananarivo
+  optional_args:
+    dest_file_system: 'flash:'
+  password: admin123
+  port: 22
+  role: core-router
+  username: admin
+- device_type: cisco_ios
+  enable_password: enable123
+  groups:
+  - routers
+  - edge
+  hostname: 192.168.1.2
+  location: Branch-Office-1
+  name: Antsirabe
+  password: admin123
+  port: 22
+  role: edge-router
+  username: admin
+- device_type: cisco_ios
+  enable_password: enable123
+  groups:
+  - switches
+  - access
+  hostname: 192.168.1.10
+  location: Floor-1
+  name: Majunga
+  password: admin123
+  port: 22
+  role: access-switch
+  username: admin
+- device_type: cisco_ios
+  enable_password: enable123
+  groups:
+  - switches
+  - distribution
+  hostname: 192.168.1.11
+  location: Datacenter-A
+  name: SW2-Distribution
+  password: admin123
+  port: 22
+  role: distribution-switch
+  username: admin
+- device_type: fortinet
+  groups:
+  - firewalls
+  - security
+  hostname: 192.168.1.100
+  location: DMZ
+  name:Fianaratsoa
+  password: admin123
+  port: 22
+  role: perimeter-firewall
+  username: admin
+- device_type: aruba_os
+  groups:
+  - wireless
+  - access_points
+  hostname: 192.168.1.50
+  location: Office-Area
+  name: diego
+  password: admin123
+  port: 22
+  role: wireless-ap
+  username: admin
+- added_date: '2025-10-04T14:45:27.099895'
+  device_type: unknown
+  hostname: 192.168.3.12
+  location: home
+  model: ''
+  name: Tamatave
+  notes: ''
+  os: ''
+  password: ''
+  role: router
+  username: ''
+  vendor: cisco
+- added_date: '2025-10-04T16:05:56.726421'
+  device_type: unknown
+  hostname: 192.10.15.123
+  location: home
+  model: ''
+  name:Tulear
+  notes: ''
+  os: ''
+  password: ''
+  role: pc
+  username: ''
+  vendor: hp
+discovery_ranges:
+- 192.168.1.0/24
+- 192.168.10.0/24
+- 10.0.0.0/24
+monitoring_thresholds:
+  cpu_usage: 85
+  interface_utilization: 80
+  memory_usage: 90
+  ping_timeout: 5000
+  snmp_timeout: 10
+snmp_config:
+  community: public
+  port: 161
+  retries: 3
+  timeout: 5
+  version: 2c
